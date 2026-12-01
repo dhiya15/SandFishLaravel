@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Magasin;
+use App\Models\Registration;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
@@ -28,6 +29,8 @@ class Controller extends BaseController
         $gallery_content = $this->getSection("gallery_content");
         $why_us_header = $this->getSection("why_us_header");
         $why_us_content = $this->getSection("why_us_content");
+        $workshops_header = $this->getSection("workshops_header");
+        $workshops_content = $this->getSection("workshops_content");
 
         return response()->json([
             "magasin" => $shop,
@@ -42,7 +45,10 @@ class Controller extends BaseController
             "gallery_header" => $gallery_header,
             "gallery_content" => $gallery_content,
             "why_us_header" => $why_us_header,
-            "why_us_content" => $why_us_content
+            "why_us_content" => $why_us_content,
+            "workshops_header" => $workshops_header,
+            "workshops_content" => $workshops_content,
+            "members_count" => Registration::where('status', '!=', Registration::STATUS_REFUSED)->count(),
         ]);
     }
 

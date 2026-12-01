@@ -201,6 +201,10 @@
                                            @if($shop->website_under_maintenance) checked  @endif
                                            style="cursor: pointer"> Website under maintenance
                                 </label>
+                                <small class="form-text text-muted">
+                                    Registrations are opened and closed from
+                                    <a href="{{ route('registration-settings.edit') }}">Registrations › Open / close</a>.
+                                </small>
                             </div>
                         </div>
                     </div>

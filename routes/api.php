@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Admin\RegistrationCrudController;
+use App\Http\Controllers\RegistrationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -25,8 +25,8 @@ Route::middleware(['cors'])->group(function () {
     Route::get('/publications',[\App\Http\Controllers\PublicationController::class,'publications']);
     Route::get('/init',[\App\Http\Controllers\Controller::class,'init']);
     Route::get('/publication/{id}',[\App\Http\Controllers\Controller::class,'publication']);
-    Route::post('/new-registration', [RegistrationCrudController::class, 'addRegistration']);
-    Route::post('/check-category', [RegistrationCrudController::class, 'checkCategory']);
+    Route::get('/registration/config', [RegistrationController::class, 'config']);
+    Route::post('/registrations', [RegistrationController::class, 'store'])->middleware('throttle:10,1');
 });
 
 

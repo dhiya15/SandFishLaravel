@@ -13,6 +13,11 @@ class CreateRegistrationsTable extends Migration
      */
     public function up()
     {
+        // Some installations created this table by hand without recording the migration.
+        if (Schema::hasTable('registrations')) {
+            return;
+        }
+
         Schema::create('registrations', function (Blueprint $table) {
             $table->id();
             $table->string("student_full_name")->nullable();

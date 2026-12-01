@@ -3,6 +3,8 @@
 use App\Http\Controllers\Admin\CaravanCrudController;
 use App\Http\Controllers\Admin\MagasinCrudController;
 use App\Http\Controllers\Admin\RegistrationCrudController;
+use App\Http\Controllers\Admin\RegistrationSettingsController;
+use App\Http\Controllers\Admin\SpecialtyCrudController;
 use Illuminate\Support\Facades\Route;
 
 // --------------------------
@@ -24,11 +26,13 @@ Route::group([
     Route::crud('section', 'SectionCrudController');
     Route::crud('publication', 'PublicationCrudController');
     Route::post('shop-update', [MagasinCrudController::class, 'updateShop'])->name('shop.update');
-    Route::get('accept-student/{id}', [RegistrationCrudController::class, 'acceptStudent']);
-    Route::get('refuse-student/{id}', [RegistrationCrudController::class, 'refuseStudent']);
-    Route::get('switch-category1/{id}', [RegistrationCrudController::class, 'switchCategory1']);
-    Route::get('switch-category2/{id}', [RegistrationCrudController::class, 'switchCategory2']);
-    Route::get('switch-category3/{id}', [RegistrationCrudController::class, 'switchCategory3']);
+    Route::post('registration/{id}/status', [RegistrationCrudController::class, 'setStatus']);
+    Route::get('registration/{id}/file/{field}', [RegistrationCrudController::class, 'file']);
+    Route::get('registration-export', [RegistrationCrudController::class, 'export'])->name('registration.export');
+    Route::post('specialty/{id}/toggle', [SpecialtyCrudController::class, 'toggle']);
+    Route::get('registration-settings', [RegistrationSettingsController::class, 'edit'])->name('registration-settings.edit');
+    Route::post('registration-settings', [RegistrationSettingsController::class, 'update'])->name('registration-settings.update');
+    Route::post('registration-settings/toggle', [RegistrationSettingsController::class, 'toggle'])->name('registration-settings.toggle');
     Route::get('accept-caravan-student/{id}', [CaravanCrudController::class, 'acceptStudent']);
     Route::get('refuse-caravan-student/{id}', [CaravanCrudController::class, 'refuseStudent']);
     Route::get('switch-caravan-category1/{id}', [CaravanCrudController::class, 'switchCategory1']);
@@ -36,5 +40,6 @@ Route::group([
     Route::get('switch-caravan-category3/{id}', [CaravanCrudController::class, 'switchCategory3']);
     Route::crud('user', 'UserCrudController');
     Route::crud('registration', 'RegistrationCrudController');
+    Route::crud('specialty', 'SpecialtyCrudController');
     Route::crud('caravan', 'CaravanCrudController');
 }); // this should be the absolute last line of this file
